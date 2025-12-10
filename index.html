@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abenet Alemayehu Hamaro | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /*
+        |--------------------------------------------------------------------------
+        | CSS REWRITE - V5 (Fixed Photo Cropping)
+        |--------------------------------------------------------------------------
+        */
+
+        /* 1. BASE VARIABLES (LIGHT MODE DEFAULT) */
+        :root {
+            /* Colors */
+            --clr-primary: #1F3F66; /* Deep Corporate Blue */
+            --clr-accent: #E53935; /* Professional Red/Accent */
+            --clr-secondary: #007BFF; /* Action Blue for buttons/links */
+            --clr-text-main: #34495E; /* Dark Gray for main content */
+            --clr-text-light: #7F8C8D; /* Subtle Gray for helper text */
+            --clr-bg-main: #FFFFFF; /* Pure White Body */
+            --clr-bg-alt: #F8F9FA; /* Off-White/Light Gray for alternate sections */
+            --clr-card-bg: #FFFFFF;
+            --clr-border: #EAECEE; /* Light border color */
+            
+            /* Typography */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --fs-h1: 3.2rem;
+            --fs-h2: 2.4rem;
+            --fs-body: 1.1rem;
+
+            /* Spacing & Effects */
+            --space-lg: 80px;
+            --space-md: 40px;
+            --space-sm: 20px;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --transition-fast: all 0.2s ease-in-out;
+        }
+
+        /* 2. DARK MODE OVERRIDES */
+        .dark-mode {
+            --clr-primary: #85BFFF; 
+            --clr-accent: #FF6B6B; 
+            --clr-secondary: #1E90FF; 
+            --clr-text-main: #ECF0F1; 
+            --clr-text-light: #BDC3C7; 
+            --clr-bg-main: #1C2833; 
+            --clr-bg-alt: #212F3D; 
+            --clr-card-bg: #2C3E50; 
+            --clr-border: #3A4B5C; 
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-card: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3. BASE STYLES & RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px; 
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.65;
+            color: var(--clr-text-main);
+            background-color: var(--clr-bg-main);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-sm);
+        }
+
+        section {
+            padding: var(--space-lg) 0;
+            position: relative;
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.02) 75%, rgba(255,255,255,0.02) 100%);
+            background-size: 40px 40px;
+        }
+        .dark-mode section {
+            background-image: linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.1) 100%);
+        }
+        #education, #projects, #certificates {
+            background-color: var(--clr-bg-alt);
+        }
+
+        /* 4. TYPOGRAPHY & HEADINGS */
+        h2 {
+            font-size: var(--fs-h2);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+            color: var(--clr-primary);
+            font-family: var(--font-heading);
+            line-height: 1.2;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--clr-accent);
+            border-radius: 2px;
+        }
+        
+        /* 5. BUTTONS (CTAs) */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background-color: var(--clr-secondary);
+            color: white;
+            border: 2px solid var(--clr-secondary);
+            border-radius: 50px; 
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition-fast);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--clr-primary);
+            border-color: var(--clr-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+        }
+
+        .cta-buttons .btn:last-child {
+            background-color: transparent;
+            color: var(--clr-secondary);
+            border: 2px solid var(--clr-secondary);
+            box-shadow: none;
+        }
+
+        .cta-buttons .btn:last-child:hover {
+            background-color: var(--clr-secondary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+        }
+
+
+        /* 6. HEADER & NAVIGATION */
+        header {
+            background-color: var(--clr-bg-main);
+            box-shadow: var(--shadow-subtle);
+            position: sticky;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--clr-primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--clr-accent);
+        }
+        
+        .mode-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--clr-text-main);
+            transition: var(--transition-fast);
+            padding: 0.5rem;
+        }
+        
+        .mode-toggle:hover {
+            color: var(--clr-secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        /* 7. HERO SECTION & DUAL PHOTO LOGIC */
+        .hero {
+            padding-top: 10rem;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: var(--clr-bg-main);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-md);
+        }
+
+        /* === PROFILE IMAGE FIX START === */
+        .profile-img {
+            max-width: 600px; /* Set a max-width */
+            width: 100%; /* Make it responsive */
+            height: auto; /* Allow natural aspect ratio (FIX) */
+            border-radius: 100px; /* Changed from 50% (circle) (FIX) */
+            object-fit: contain; /* Ensure the entire image is shown without cropping (FIX) */
+            border: 0px solid var(--clr-accent);
+            box-shadow: var(--shadow-card);
+            filter: grayscale(10%); 
+            transition: var(--transition-fast);
+        }
+        /* === PROFILE IMAGE FIX END === */
+
+        /* Dual Photo Logic: Hide Dark Mode image in Light Mode */
+        .dark-mode-img {
+            display: none;
+        }
+
+        /* Dual Photo Logic: Hide Light Mode image and show Dark Mode image in Dark Mode */
+        .dark-mode .light-mode-img {
+            display: none;
+        }
+        .dark-mode .dark-mode-img {
+            display: block !important;
+        }
+
+
+        /* 8. CERTIFICATES SECTION STYLES */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+        
+        .certificate-card {
+            background-color: var(--clr-card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            border: 1px solid var(--clr-border);
+            text-align: center;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--clr-secondary);
+        }
+
+        .certificate-card i {
+            font-size: 2rem;
+            color: var(--clr-secondary);
+            margin-bottom: 10px;
+        }
+        
+        /* Certificate Section Link Styling */
+        .certificate-links {
+            margin-top: 25px;
+            text-align: center;
+        }
+        .certificate-links a {
+             color: var(--clr-primary);
+             font-weight: 600;
+             text-decoration: none;
+             border-bottom: 2px solid var(--clr-accent);
+             padding-bottom: 2px;
+             transition: var(--transition-fast);
+        }
+        .certificate-links a:hover {
+            color: var(--clr-secondary);
+            border-bottom-color: var(--clr-secondary);
+        }
+
+
+        /* 9. MODAL STYLES (Click-to-show image) */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); 
+        }
+
+        .modal-content {
+            margin: 5% auto;
+            display: block;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .close:hover, .close:focus {
+            color: var(--clr-accent);
+        }
+
+        /* 10. PROJECT LINKS STYLES */
+        .project-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: var(--clr-secondary);
+            font-weight: 600;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+        }
+        
+        /* About Section Styles */
+        .about-content {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+            flex-wrap: wrap; 
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px; 
+        }
+
+        .about-details {
+            flex: 1;
+            min-width: 250px;
+            padding: var(--space-sm);
+            background-color: var(--clr-bg-main);
+            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid var(--clr-border);
+        }
+
+        .about-details h3 {
+            color: var(--clr-primary);
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .info-item i {
+            color: var(--clr-accent);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .info-item span {
+            font-size: 1rem;
+            color: var(--clr-text-main);
+        }
+
+        /* Education Section Styles (Timeline) */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--clr-primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            right: -9px;
+            background-color: var(--clr-bg-alt);
+            border: 4px solid var(--clr-accent);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -9px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--clr-card-bg);
+            position: relative;
+            border-radius: 6px;
+            box-shadow: var(--shadow-subtle);
+            border-left: 5px solid var(--clr-secondary);
+            transition: var(--transition-fast);
+        }
+        
+        .timeline-content:hover {
+            box-shadow: var(--shadow-card);
+            transform: translateY(-2px);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--clr-accent);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content h3 {
+            color: var(--clr-primary);
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        /* Skills Section Styles */
+        #skills {
+            text-align: center;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .skill-category {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--clr-card-bg);
+            padding: var(--space-md);
+            border-radius: 10px;
+            box-shadow: var(--shadow-card);
+            text-align: left;
+            border-top: 5px solid var(--clr-secondary);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            color: var(--clr-primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--clr-border);
+            padding-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--clr-border);
+            color: var(--clr-text-main);
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list i {
+            color: var(--clr-accent);
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        /* Projects Section Styles */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .project-card {
+            background-color: var(--clr-card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-subtle);
+            border-left: 4px solid var(--clr-secondary);
+            transition: var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+            border-left-color: var(--clr-accent);
+        }
+
+        .project-card h3 {
+            color: var(--clr-primary);
+            font-family: var(--font-heading);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .tech-stack {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--clr-text-light);
+            font-size: 0.95rem;
+        }
+        
+        .tech-stack i {
+            margin-right: 5px;
+            color: var(--clr-accent);
+        }
+        
+        /* Contact Section Styles */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            padding: var(--space-md);
+            background-color: var(--clr-card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--clr-border);
+        }
+
+        .contact-info h3 {
+            color: var(--clr-primary);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+        }
+
+        .contact-info .info-item i {
+            color: var(--clr-secondary);
+        }
+
+        .social-links {
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            color: var(--clr-text-light);
+            margin-right: 15px;
+            transition: var(--transition-fast);
+        }
+
+        .social-links a:hover {
+            color: var(--clr-accent);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--clr-primary);
+            color: white;
+            padding: var(--space-sm) 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* 11. RESPONSIVENESS */
+        @media (max-width: 992px) {
+            :root {
+                --fs-h1: 2.8rem;
+                --fs-h2: 2rem;
+            }
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-text, .hero-image {
+                width: 100%;
+                text-align: center;
+            }
+            
+            /* === PROFILE IMAGE RESPONSIVE FIX START === */
+            .profile-img {
+                width: 280px;
+                height: auto; /* Allow natural aspect ratio (FIX) */
+                border-radius: 10px; /* Ensure rectangle on mobile (FIX) */
+                margin-bottom: var(--space-md);
+            }
+            /* === PROFILE IMAGE RESPONSIVE FIX END === */
+
+            .about-content, .contact-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .about-details {
+                width: 100%;
+            }
+            .timeline::after {
+                left: 18px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 10px;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            .timeline-item::after {
+                left: 10px;
+                right: auto;
+            }
+            .timeline-item:nth-child(even)::after {
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Adjust based on header height */
+                right: 0;
+                background-color: var(--clr-bg-main);
+                width: 100%;
+                box-shadow: var(--shadow-card);
+                border-top: 1px solid var(--clr-border);
+                z-index: 999;
+                padding: 10px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                border-bottom: 1px solid var(--clr-bg-alt);
+            }
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            .nav-links a {
+                display: block;
+                padding: 10px 20px;
+                color: var(--clr-text-main);
+            }
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                color: var(--clr-primary);
+                cursor: pointer;
+            }
+            .navbar {
+                justify-content: space-between;
+            }
+            .mode-toggle {
+                order: 3;
+            }
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .cta-buttons a {
+                margin: 10px 0 !important;
+            }
+            .skills-container {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* 12. PRINT STYLES (Optimized for Paper/PDF output) */
+        @media print {
+            body {
+                background-color: #fff !important;
+                color: #000 !important;
+                margin: 0;
+            }
+
+            /* Hide elements not needed for a CV/Portfolio printout */
+            header, 
+            .mode-toggle, 
+            .cta-buttons, 
+            .social-links, 
+            footer, 
+            .certificate-links,
+            .modal,
+            .timeline::after { /* Hide the main timeline vertical line */
+                display: none !important;
+            }
+
+            /* Ensure all sections are visible and have white background */
+            section, #education, #projects, #certificates {
+                background-color: #fff !important;
+                color: #000 !important;
+                padding: 15px 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                background-image: none !important; /* Remove decorative background */
+            }
+
+            /* Ensure headings and text are black */
+            h1, h2, h3, h4, p, span, .info-item i {
+                color: #000 !important;
+                text-shadow: none;
+            }
+
+            /* Remove the decorative line under section titles */
+            h2:after {
+                background-color: #000 !important;
+            }
+
+            /* Adjust Hero Section: Stack content, hide dark image */
+            .hero {
+                padding-top: 0 !important;
+                min-height: auto;
+            }
+            .hero-content {
+                flex-direction: column;
+            }
+            .hero-image {
+                order: -1; /* Place image on top */
+            }
+            .profile-img {
+                border: 4px solid #000 !important;
+                box-shadow: none !important;
+                border-radius: 10px !important; /* Ensure rectangle on print */
+            }
+            /* Only show the light mode image (for ink saving) */
+            .dark-mode-img {
+                display: none !important;
+            }
+            .light-mode-img {
+                display: block !important;
+            }
+
+            /* Timeline adjustments for single column flow on print */
+            .timeline-item {
+                width: 100% !important;
+                padding: 0 0 10px 20px !important;
+                left: 0 !important;
+                border-left: 2px solid #000;
+                margin-left: 20px;
+            }
+            .timeline-item::after {
+                left: -11px !important;
+                right: auto !important;
+                background-color: #fff !important;
+                border: 2px solid #000 !important;
+                top: 10px !important;
+                transform: none !important;
+            }
+            .timeline-content {
+                border-left: none !important;
+                padding: 10px 15px !important;
+                box-shadow: none !important;
+                border: 1px solid #ccc;
+            }
+
+            /* Project links: Show the URL next to the link text */
+            .project-links a::after {
+                content: " (" attr(href) ")";
+                font-size: 0.8rem;
+                color: #555;
+            }
+
+            /* Certificates: Ensure cards are simple boxes */
+            .certificate-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                cursor: default;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Abenet<span>.</span></a>
+                
+                <button id="mode-toggle" class="mode-toggle" aria-label="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon" id="mode-icon"></i> 
+                </button>
+                
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#certificates">Certificates</a></li>
+                    <li><a href="#projects">Projects</a></li> 
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Hi, I'm <span class="highlight">Abenet Alemayehu</span></h1>
+                    <h3>Computer Science Student at Wachemo University</h3>
+                    <p>I'm a passionate 3rd year 2nd semester Computer Science student with knowledge in C++, Java, Data Structures, Databases, and Web Development. I enjoy learning new technologies and building practical solutions.</p>
+                    <div class="cta-buttons">
+                        <a href="#contact" class="btn">Contact Me</a>
+                        <a href="#about" class="btn" style="background-color: transparent; color: var(--clr-secondary); margin-left: 15px;">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="C:\Users\ABCD\Desktop\ab\ab.jpg" alt="Abenet Alemayehu Profile - Light Mode" class="profile-img light-mode-img">
+                    
+                    <img src="C:\Users\ABCD\Desktop\ab\Ab1.jpg" alt="Abenet Alemayehu Profile - Dark Mode" class="profile-img dark-mode-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a dedicated Computer Science student currently in my 3rd year 2nd semester at Wachemo University. I have a strong passion for technology and problem-solving, with coursework covering various programming languages and computer science fundamentals.</p>
+                    <p>My technical skills include programming in C++ and Java, database management with SQL, web development using HTML and CSS, and understanding of computer networking and operating systems. I'm also proficient with Microsoft Office applications.</p>
+                    <p>Beyond academics, I enjoy fitness workouts, participating in voluntary activities, and exploring new concepts and technologies. I'm fluent in English, Amharic, and Sidamu Affo, with strong communication skills in all three languages.</p>
+                </div>
+                <div class="about-details">
+                    <h3>Personal Details</h3>
+                    <div class="info-item">
+                        <i class="fas fa-user"></i>
+                        <span>Abenet Alemayehu Hamaro</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>3rd Year 2nd Semester</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-university"></i>
+                        <span>Wachemo University</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+251 934 711 457</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>abenetalemayehuhamaro@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fab fa-telegram"></i>
+                        <span>@abenet_alemayehu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education Background</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">KG - Grade 4</span>
+                        <h3>Leku Hiwoyit Brihan Primary School</h3>
+                        <p>Completed my early primary education from Kindergarten to 4th grade.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Grade 5 - 8</span>
+                        <h3>Leku Mekan Eyesus Primary School</h3>
+                        <p>Continued primary education from 5th to 8th grade.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Grade 9 - 10</span>
+                        <h3>Hawassa Alamura Secondary and Preparatory School</h3>
+                        <p>Completed my secondary education (9th and 10th grade).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Grade 11 - 12</span>
+                        <h3>Leku Secondary and Preparatory School</h3>
+                        <p>Completed preparatory education (11th and 12th grade).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025 - Present</span>
+                        <h3>Wachemo University</h3>
+                        <p>Currently pursuing Bachelor of Science in Computer Science (3rd Year 2nd Semester).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="certificates">
+        <div class="container">
+            <h2>Certificates & Achievements</h2>
+            <div class="certificates-grid">
+                
+                <div class="certificate-card" onclick="openModal('cert-sql', 'Introduction to SQL (SoloLearn)')">
+                    <i class="fas fa-database"></i>
+                    <h3>Introduction to SQL</h3>
+                    <p>SoloLearn - Issued 01 May, 2024 (Click to View)</p>
+                </div>
+                
+                <div class="certificate-card" onclick="openModal('cert-java', 'Advanced Java Course (Mindluster)')">
+                    <i class="fab fa-java"></i>
+                    <h3>Advanced Java Course</h3>
+                    <p>Mindluster - Certified 2025-03-11 (Click to Open PDF)</p>
+                </div>
+                
+                <div class="certificate-card" onclick="openModal('cert-theory', 'Theory of Computation (Mindluster)')">
+                    <i class="fas fa-sitemap"></i>
+                    <h3>Theory of Computation</h3>
+                    <p>Mindluster - Certified 2025-03-13 (Click to Open PDF)</p>
+                </div>
+            </div>
+            
+            <div class="certificate-links">
+                <a href="https://github.com/Abenet-CS/My-Certificates-Achievements.git" target="_blank">
+                    <i class="fab fa-github"></i> View All Certificates on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Skills & Languages</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-code"></i> C++ Programming</li>
+                        <li><i class="fas fa-coffee"></i> Java Programming</li>
+                        <li><i class="fas fa-database"></i> SQL & Database Management</li>
+                        <li><i class="fas fa-sitemap"></i> Data Structures & Algorithms</li>
+                        <li><i class="fas fa-network-wired"></i> Computer Networking</li>
+                        <li><i class="fas fa-desktop"></i> Operating Systems</li>
+                        <li><i class="fas fa-file-code"></i> HTML & CSS</li>
+                        <li><i class="fas fa-globe"></i> Internet Explorer</li>
+                        <li><i class="fas fa-file-word"></i> Microsoft Office</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Language Proficiency</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-language"></i> <strong>English:</strong> Speak, Listen, Write</li>
+                        <li><i class="fas fa-language"></i> <strong>Amharic:</strong> Speak, Listen, Write</li>
+                        <li><i class="fas fa-language"></i> <strong>Sidamu Affo:</strong> Speak, Listen, Write</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Hobbies & Interests</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-hands-helping"></i> Voluntary Activities</li>
+                        <li><i class="fas fa-dumbbell"></i> Fitness Workout</li>
+                        <li><i class="fas fa-search"></i> Exploring New Technologies</li>
+                        <li><i class="fas fa-lightbulb"></i> Problem Solving</li>
+                        <li><i class="fas fa-book"></i> Continuous Learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div>
+                        <h3>Phone Book Management System</h3>
+                        <span class="tech-stack"><i class="fas fa-wrench"></i> Technology: C++</span>
+                        <p>A console-based application to efficiently manage and organize contact information. Features include adding, searching, deleting, and viewing all records.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Abenet-CS/phoneBook.git" target="_blank"><i class="fab fa-github"></i> View Code</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h3>Hospital Management System</h3>
+                        <span class="tech-stack"><i class="fas fa-wrench"></i> Technology: SQL</span>
+                        <p>A robust database system designed for managing hospital data, including patient records, doctor schedules, appointments, and billing information.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h3>Online Shopping Application (Frontend)</h3>
+                        <span class="tech-stack"><i class="fas fa-wrench"></i> Technology: Java</span>
+                        <p>Development an e-commerce platform, focusing on design, responsiveness, and user experience.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://abenet-cs.github.io/online-shopping-java-app/" target="_blank"><i class="fas fa-desktop"></i> Live Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <h3>Hospital Networking System</h3>
+                        <span class="tech-stack"><i class="fas fa-wrench"></i> Technology: Cisco Packet Tracer</span>
+                        <p>Designed and simulated a reliable and secure network infrastructure for a hospital environment using Cisco Packet Tracer, ensuring optimal data flow.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+251 934 711 457</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>abenetalemayehuhamaro@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fab fa-telegram"></i>
+                        <span>@abenet_alemayehu</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Wachemo University, Ethiopia</span>
+                    </div>
+                    <p>Feel free to reach out to me for any opportunities, collaborations, or just to connect!</p>
+                    <div class="social-links">
+                        <a href="mailto:abenetalemayehuhamaro@gmail.com"><i class="fas fa-envelope"></i></a>
+                        <a href="https://t.me/abenet_alemayehu" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="tel:+251934711457"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Abenet Alemayehu Hamaro. All rights reserved.</p>
+            <p>Computer Science Student | Wachemo University</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Designed by Abenet-Alemayehu</p>
+        </div>
+    </footer>
+
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+
+    <script>
+        // --- DATA MAPPING FOR CERTIFICATES ---
+        const certificateData = {
+            'cert-sql': {
+                src: 'SQL C.jpg', 
+                alt: 'Introduction to SQL Certificate from SoloLearn'
+            },
+            'cert-java': {
+                src: 'Java C.pdf', 
+                alt: 'Advanced Java Course Certificate from Mindluster'
+            },
+            'cert-theory': {
+                src: 'TOC C.pdf', 
+                alt: 'Theory of Computation Certificate from Mindluster'
+            }
+        };
+
+        // --- MODAL DIALOG LOGIC ---
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImage");
+        const captionText = document.getElementById("modalCaption");
+        const span = document.getElementsByClassName("close")[0];
+
+        function openModal(certId, title) {
+            const data = certificateData[certId];
+            if (!data) return;
+
+            // Logic to check if the file is a PDF
+            if (data.src.endsWith('.pdf')) {
+                // Open PDF in a new tab
+                window.open(data.src, '_blank');
+            } else {
+                // Display image in modal
+                modal.style.display = "block";
+                modalImg.src = data.src;
+                captionText.innerHTML = title;
+            }
+        }
+
+        span.onclick = function() { 
+          modal.style.display = "none";
+        }
+
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        // --- MOBILE MENU TOGGLE LOGIC ---
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // --- DARK MODE TOGGLE LOGIC ---
+        const modeToggle = document.getElementById('mode-toggle');
+        const body = document.body;
+        const modeIcon = document.getElementById('mode-icon');
+        const currentMode = localStorage.getItem('theme');
+
+        function applyTheme(theme) {
+            body.classList.remove('light-mode', 'dark-mode');
+            if (theme === 'dark-mode') {
+                body.classList.add('dark-mode');
+                modeIcon.classList.remove('fa-moon');
+                modeIcon.classList.add('fa-sun');
+            } else {
+                modeIcon.classList.remove('fa-sun');
+                modeIcon.classList.add('fa-moon');
+            }
+        }
+
+        // Apply theme on load
+        if (currentMode) {
+            applyTheme(currentMode);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark-mode');
+            localStorage.setItem('theme', 'dark-mode');
+        } else {
+            applyTheme('light-mode');
+        }
+
+        // Toggle theme on click
+        modeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.toggle('dark-mode');
+            
+            let theme = isDarkMode ? 'dark-mode' : 'light-mode';
+
+            if (isDarkMode) {
+                modeIcon.classList.remove('fa-moon');
+                modeIcon.classList.add('fa-sun');
+            } else {
+                modeIcon.classList.remove('fa-sun');
+                modeIcon.classList.add('fa-moon');
+            }
+            
+            localStorage.setItem('theme', theme);
+        });
+    </script>
+</body>
+</html>
